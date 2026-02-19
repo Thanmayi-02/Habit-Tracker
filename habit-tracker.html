@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>📊 Habit Tracker</h1>
+        <button class="btn-add-habit" id="addHabitBtn">+ Add Habit</button>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Habits List -->
+        <section class="habits-section">
+            <h2>My Habits</h2>
+            <div class="habits-grid" id="habitsGrid">
+                <!-- Habit cards will be dynamically added here -->
+            </div>
+            <div class="empty-state" id="emptyState">
+                <p>📝 No habits yet. Click "+ Add Habit" to get started!</p>
+            </div>
+        </section>
+
+        <!-- Selected Habit Details -->
+        <section class="habit-details" id="habitDetails">
+            <div class="details-header">
+                <h2 id="habitName">Select a habit</h2>
+                <button class="btn-delete" id="deleteHabitBtn">Delete Habit</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="currentStreak">0</h3>
+                    <p>Current Streak</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="longestStreak">0</h3>
+                    <p>Longest Streak</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalCompletions">0</h3>
+                    <p>Total Completions</p>
+                </div>
+            </div>
+
+            <!-- Calendar Heatmap -->
+            <div class="heatmap-container">
+                <h3>Activity Calendar</h3>
+                <div class="heatmap-legend">
+                    <span>Less</span>
+                    <div class="legend-colors">
+                        <div class="legend-box level-0"></div>
+                        <div class="legend-box level-1"></div>
+                        <div class="legend-box level-2"></div>
+                        <div class="legend-box level-3"></div>
+                        <div class="legend-box level-4"></div>
+                    </div>
+                    <span>More</span>
+                </div>
+                <div class="heatmap-grid" id="heatmapGrid">
+                    <!-- Calendar grid will be dynamically generated -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Habit Modal -->
+    <div class="modal hidden" id="addHabitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Habit</h2>
+                <button class="close-btn" id="closeModal">✕</button>
+            </div>
+            <form id="habitForm">
+                <div class="form-group">
+                    <label>Habit Name:</label>
+                    <input 
+                        type="text" 
+                        id="habitNameInput" 
+                        placeholder="e.g., Exercise, Reading, Meditation"
+                        required
+                        maxlength="50"
+                    />
+                </div>
+                <button type="submit" class="btn-submit">Add Habit</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
